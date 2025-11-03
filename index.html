@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍣 СУШИ ТРЕНАЖЕР - ИЗУЧЕНИЕ И СБОРКА СЕТОВ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ЭКРАН АВТОРИЗАЦИИ -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🍣 СУШИ ТРЕНАЖЕР</h1>
+                <p>Изучай и собирай сеты как профессионал!</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="input-group">
+                    <label for="username">👨‍🍳 Твое имя:</label>
+                    <input type="text" id="username" placeholder="Например: Андрей" maxlength="20">
+                </div>
+                
+                <div class="input-group">
+                    <label for="restaurant">🏢 Ресторан:</label>
+                    <input type="text" id="restaurant" placeholder="Где работаешь?" maxlength="30">
+                </div>
+                
+                <button onclick="login()" class="btn-primary">🎮 Начать обучение</button>
+                
+                <div class="login-hint">
+                    <p>💡 Для каждого сета доступны изучение и сборка</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ ЭКРАН ИГРЫ -->
+    <div id="gameScreen" class="screen">
+        <div class="container">
+            <!-- ШАПКА С ИНФОЙ ПОЛЬЗОВАТЕЛЯ -->
+            <div class="user-header">
+                <div class="user-info">
+                    <span id="userDisplay">Шеф: </span>
+                    <span class="restaurant" id="restaurantDisplay"></span>
+                </div>
+                <div class="header-controls">
+                    <button onclick="showStats()" class="btn-small">📊 Статистика</button>
+                    <button onclick="logout()" class="btn-small">🚪 Выйти</button>
+                </div>
+            </div>
+
+            <header>
+                <h1>🍱 ТРЕНАЖЕР СЕТОВ</h1>
+                <p>Изучай составы и собирай сеты из роллов!</p>
+            </header>
+            
+            <div class="game-area">
+                <div class="score-board">
+                    <span>Очки: <span id="score">0</span></span>
+                    <span>Уровень: <span id="level">1</span></span>
+                    <span>Звание: <span id="chefTitle">Новичок</span></span>
+                </div>
+                
+                <div class="order-info" id="recipeInfo">
+                    <div class="welcome-message">
+                        <h3>👋 Добро пожаловать на обучение!</h3>
+                        <p>Выбери сет для изучения или сборки</p>
+                        <p class="hint">📚 Изучи состав → 🔨 Собери из роллов</p>
+                    </div>
+                </div>
+                
+                <div class="kitchen">
+                    <!-- СЕКЦИЯ СЕТОВ -->
+                    <div class="sets-section">
+                        <h3>🍱 ВСЕ СЕТЫ:</h3>
+                        <div class="sets-container" id="setsContainer">
+                            <!-- Сеты появятся здесь -->
+                        </div>
+                    </div>
+                    
+                    <div class="work-area">
+                        <!-- СЕКЦИЯ РОЛЛОВ ДЛЯ СБОРКИ -->
+                        <div id="rollsSection" class="rolls-section" style="display: none;">
+                            <h3>🎯 ВЫБЕРИ РОЛЛЫ:</h3>
+                            <div class="rolls-container" id="rollsContainer">
+                                <!-- Роллы появятся здесь -->
+                            </div>
+                        </div>
+                        
+                        <div class="sushi-mat" id="sushiMat">
+                            <div class="empty-state">
+                                <p>🎯 Выбери сет из списка слева</p>
+                                <p class="hint">Для каждого сета доступны изучение и сборка</p>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <!-- КНОПКИ ДЛЯ РЕЖИМА ИЗУЧЕНИЯ -->
+                            <div class="game-controls" id="studyControls" style="display: none;">
+                                <button onclick="finishStudy()" class="btn-action">🎓 ИЗУЧИЛ СЕТ</button>
+                                <button onclick="resetKitchen()" class="btn-clear">🔄 ВЫБРАТЬ ДРУГОЙ</button>
+                            </div>
+                            
+                            <!-- КНОПКИ ДЛЯ РЕЖИМА СБОРКИ -->
+                            <div class="game-controls" id="buildControls" style="display: none;">
+                                <button onclick="finishBuild()" class="btn-action">✅ ПРОВЕРИТЬ СБОРКУ</button>
+                                <button onclick="resetKitchen()" class="btn-clear">🔄 НАЧАТЬ ЗАНОВО</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН СТАТИСТИКИ -->
+    <div id="statsScreen" class="screen">
+        <div class="stats-container">
+            <div class="stats-header">
+                <h2>📊 МОЯ СТАТИСТИКА</h2>
+                <button onclick="hideStats()" class="btn-close">✕</button>
+            </div>
+            
+            <div class="stats-content">
+                <div class="stat-card">
+                    <h3>👨‍🍳 Профиль</h3>
+                    <p><strong>Шеф:</strong> <span id="statName"></span></p>
+                    <p><strong>Ресторан:</strong> <span id="statRestaurant"></span></p>
+                    <p><strong>Опыт работы:</strong> <span id="statExperience"></span></p>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>🎯 Достижения</h3>
+                    <p><strong>Всего очков:</strong> <span id="statTotalScore">0</span></p>
+                    <p><strong>Максимум очков:</strong> <span id="statBestScore">0</span></p>
+                    <p><strong>Уровень:</strong> <span id="statLevel">1</span></p>
+                    <p><strong>Звание:</strong> <span id="statTitle">Новичок</span></p>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>🍱 Обучение</h3>
+                    <p><strong>Изучено сетов:</strong> <span id="statSetsCompleted">0</span></p>
+                    <p><strong>Собрано сетов:</strong> <span id="statSetsBuilt">0</span></p>
+                    <p><strong>Прогресс:</strong> <span id="statProgress">0%</span></p>
+                </div>
+            </div>
+            
+            <div class="stats-actions">
+                <button onclick="resetProgress()" class="btn-danger">🔄 Сбросить прогресс</button>
+                <button onclick="hideStats()" class="btn-primary">← Назад к обучению</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
